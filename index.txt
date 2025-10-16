@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Comps Valorant</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Audiowide&family=Orbitron:wght@700&family=Russo+One&display=swap" rel="stylesheet" />
+
+  <style>
+  
+/* -- Flutuante Esquerda: Jett -- */
+#jinxFloating {
+  position: fixed;
+  bottom: 20px;
+  left: -200px;
+  height: 700px; /* aumentamos de 500px para 700px */
+  z-index: 9999;
+  pointer-events: none;
+  animation: 
+    flyJett 5s ease-out forwards,
+    pulseGlow 3s ease-in-out infinite;
+  filter: drop-shadow(0 0 30px rgba(255, 0, 255, 0.7));
+}
+
+@keyframes flyJett {
+  0% {
+    left: -200px;
+    transform: translateY(0) rotate(0deg);
+  }
+  100% {
+    left: 20px;
+    transform: translateY(-20px) rotate(1deg);
+  }
+}
+
+/* -- Flutuante Direita: Haze -- */
+#jinxFloating2 {
+  position: fixed;
+  bottom: 20px;
+  right: -200px;
+  height: 700px; /* aumentamos de 500px para 700px */
+  z-index: 9999;
+  pointer-events: none;
+  animation: 
+    flyHaze 5s ease-out forwards,
+    pulseGlow 3s ease-in-out infinite;
+  filter: drop-shadow(0 0 30px rgba(0, 255, 255, 0.7));
+}
+
+@keyframes flyHaze {
+  0% {
+    right: -200px;
+    transform: translateY(0) rotate(0deg);
+  }
+  100% {
+    right: 20px;
+    transform: translateY(-20px) rotate(-1deg);
+  }
+}
+
+/* -- Efeito de brilho reutilizado -- */
+@keyframes pulseGlow {
+  0%, 100% {
+    filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.4));
+  }
+  50% {
+    filter: drop-shadow(0 0 50px rgba(255, 0, 255, 0.6));
+  }
+}
+
+/* -- Responsividade para dispositivos menores -- */
+@media (max-width: 768px) {
+  #jinxFloating,
+  #jinxFloating2 {
+    height: 350px; /* reduzido para telas menores */
+    bottom: 10px;
+  }
+
+  #jinxFloating {
+    left: -120px;
+  }
+
+  #jinxFloating2 {
+    right: -120px;
+  }
+}
+
+@media (max-width: 480px) {
+  #jinxFloating,
+  #jinxFloating2 {
+    height: 250px;
+    bottom: 5px;
+  }
+}
+
+
+
+    /* -- Vídeo de fundo -- */
+    #bgVideo {
+      position: fixed;
+      top: 0;
+      left: 0;
+      min-width: 100%;
+      min-height: 100%;
+      object-fit: cover;
+      z-index: -2;
+    }
+
+    /* -- Imagem de introdução -- */
+    #introImage {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: url("agents/lospequenos.png");
+      background-size: cover;
+      background-position: center;
+      z-index: -1;
+      opacity: 1;
+      transition: opacity 3s ease-in-out;
+    }
+
+    /* -- Background dentro do cartão de composição -- */
+    #compDisplay {
+      position: relative;
+      background-image: url('agents/chamberlindo.png');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      color: white;
+      padding: 20px;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    #compDisplay::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 0;
+    }
+
+    #compDisplay > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ... seu resto do CSS permanece aqui ... */
+
+
+    /* Vídeo de fundo */
+    #bgVideo {
+      position: fixed;
+      top: 0;
+      left: 0;
+      min-width: 100%;
+      min-height: 100%;
+      object-fit: cover;
+      z-index: -2;
+    }
+
+    /* Imagem de introdução sobre o vídeo, mas abaixo do conteúdo */
+    #introImage {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: url("agents/lospequenos.png");
+      background-size: cover;
+      background-position: center;
+      z-index: -1; /* entre vídeo e conteúdo */
+      opacity: 1;
+      transition: opacity 3s ease-in-out;
+    }
+
+    #compDisplay {
+  position: relative;
+  background-image: url('agents/chamberlindo.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  color: white;
+  padding: 20px;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+#compDisplay::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5); /* sombra preta semitransparente */
+  z-index: 0;
+}
+
+#compDisplay > * {
+  position: relative; /* para ficar acima do overlay */
+  z-index: 1;
+}
+
+
+   
+  </style>
+</head>
+<body class="loading">
+
+  <img id="jinxFloating2" src="agents/hazesemfundo.png" alt="Jinx Flutuando" />
+
+
+   <img src="agents/jettgrande.png" alt="Jinx flutuando" id="jinxFloating" />
+
+  <!-- Imagem de introdução -->
+  <div id="introImage"></div>
+
+  <!-- Vídeo de fundo -->
+  <video autoplay muted loop id="bgVideo">
+    <source src="assets/maps/videozin.mp4" type="video/mp4" />
+    Seu navegador não suporta vídeos HTML5.
+  </video>
+
+  <!-- Conteúdo principal -->
+  <div class="container">
+    <h1> Composições de Valorant por Mapa </h1>
+
+    <select id="mapSelector">
+      <option value="">Selecione um mapa</option>
+      <option value="Ascent">Ascent</option>
+      <option value="Bind">Bind</option>
+      <option value="Haven">Haven</option>
+      <option value="Lotus">Lotus</option>
+      <option value="Sunset">Sunset</option>
+      <option value="Icebox">Icebox</option>
+      <option value="Split">Split</option>
+      <option value="Breeze">Breeze</option>
+      <option value="Pearl">Pearl</option>
+      <option value="Fracture">Fracture</option>
+    </select>
+
+    <div id="compDisplay" class="comp-card">
+      <p>Selecione um mapa para ver a composição recomendada.</p>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+  <script>
+    // Espera o vídeo carregar e a página carregar totalmente
+    window.addEventListener("load", () => {
+      const intro = document.getElementById("introImage");
+
+      // Tempo visível da imagem antes de começar a sumir (ex: 3.5s)
+      setTimeout(() => {
+        intro.style.opacity = "0";
+        document.body.classList.remove("loading");
+      }, 3500); 
+
+      // Tempo total até remover a imagem do DOM (ex: após fade de 3s)
+      setTimeout(() => {
+        intro.remove();
+      }, 7000); 
+    });
+  </script>
+
+ 
+
+</body>
+</html>

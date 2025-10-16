@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Composições Valorant - Ascent</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: white;
+      margin: 0;
+      padding: 20px;
+      background-image: url('assets/maps/fundoascent.png');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      transition: background-image 0.5s ease-in-out;
+      min-height: 100vh;
+    }
+    h1, h2 {
+      text-align: center;
+      text-shadow: 0 0 5px #000;
+    }
+    .map-img {
+      display: block;
+      max-width: 300px;
+      margin: 0 auto 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 15px #00ffffcc;
+      background: rgba(0, 0, 0, 0.5);
+      padding: 5px;
+    }
+    .agents-container {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-top: 15px;
+    }
+    .agent {
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.3s;
+    }
+    .agent:hover {
+      transform: scale(1.1);
+    }
+    .agent img {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      border: 2px solid #00ffff;
+      box-shadow: 0 0 10px #00ffffbb;
+      background: rgba(0, 0, 0, 0.6);
+    }
+    p {
+      max-width: 700px;
+      margin: 10px auto;
+      line-height: 1.4;
+      text-shadow: 0 0 5px #000;
+      background: rgba(0, 0, 0, 0.5);
+      padding: 8px;
+      border-radius: 8px;
+    }
+    select {
+      display: block;
+      margin: 0 auto 20px;
+      padding: 8px 12px;
+      border-radius: 5px;
+      border: none;
+      font-size: 1rem;
+      cursor: pointer;
+      background-color: #222;
+      color: white;
+      box-shadow: 0 0 10px #00ffffaa;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Valorant Composições de Agentes</h1>
+
+  <select id="mapSelector">
+    <option value="">Selecione o mapa</option>
+    <option value="Ascent" selected>Ascent</option>
+    <!-- Outros mapas podem ser adicionados aqui -->
+  </select>
+
+  <div id="compDisplay">
+    <p>Selecione um mapa para ver a composição recomendada.</p>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+  <script>
+    // Dispara o evento para carregar a composição do Ascent automaticamente ao abrir a página
+    document.getElementById('mapSelector').dispatchEvent(new Event('change'));
+  </script>
+</body>
+</html>
